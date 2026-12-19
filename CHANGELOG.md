@@ -21,6 +21,9 @@ date-based version because it is deployed directly as a static site.
   announcements.
 - Raised the development Node.js requirement to 22.22.2+ or 24.15+ to match
   the jsdom test environment.
+- Moved the repository to <https://github.com/doctorlai/cut-picture> and the
+  live app to <https://doctorlai.github.io/cut-picture/>. Preferences saved at
+  the previous address are not carried over.
 
 ### Fixed
 
