@@ -6,10 +6,19 @@
     <meta
       id="metaDescription"
       name="description"
-      content="Cut a picture into a customizable grid and download all pieces in your browser."
+      content="Cut a picture into a customizable grid and download every piece privately in your browser."
+      data-i18n-content="meta.description"
+    />
+    <meta
+      name="keywords"
+      content="image grid cutter, image splitter, split image into tiles, PNG tiles, ZIP download"
+      data-i18n-content="meta.keywords"
     />
     <meta id="themeColor" name="theme-color" content="#f7f6f2" />
-    <title>Cut Picture - Private image grid cutter</title>
+    <link rel="canonical" href="https://doctorlai.github.io/cut-picture/" />
+    <title data-i18n="meta.title">
+      Cut Picture - Private image grid cutter
+    </title>
     <script async src="https://doctorlai.github.io/ga.js"></script>
     <link rel="stylesheet" href="/src/styles.css" />
   </head>
@@ -47,6 +56,8 @@
           id="themeToggle"
           aria-label="Use dark mode"
           title="Use dark mode"
+          data-i18n-aria-label="theme.useDark"
+          data-i18n-title="theme.useDark"
         >
           <span id="themeIcon" aria-hidden="true">◐</span>
         </button>
@@ -68,7 +79,12 @@
           <strong data-i18n="upload.drop">Drop an image here</strong>
           <span data-i18n="upload.browse">or click to browse your files</span>
         </label>
-        <p class="status" id="fileStatus" role="status">
+        <p
+          class="status"
+          id="fileStatus"
+          role="status"
+          data-i18n="upload.empty"
+        >
           No picture selected yet.
         </p>
         <div class="image-info" id="imageInfo" hidden>
@@ -104,7 +120,12 @@
             <input id="colsInput" type="number" min="1" max="20" value="3" />
           </label>
         </div>
-        <p class="hint" id="settingsStatus" role="status">
+        <p
+          class="hint"
+          id="settingsStatus"
+          role="status"
+          data-i18n="settings.saved"
+        >
           Settings are saved automatically in this browser.
         </p>
         <button class="primary-action" id="downloadAll" type="button" disabled>
@@ -120,7 +141,7 @@
             <h2 id="output-title" data-i18n="preview.title">
               3. Preview pieces
             </h2>
-            <p id="pieceCount" role="status">
+            <p id="pieceCount" role="status" data-i18n="preview.empty">
               Upload a picture to generate a grid preview.
             </p>
           </div>
@@ -147,7 +168,7 @@
       </p>
     </footer>
 
-    <noscript
+    <noscript data-i18n="app.noscript"
       >This tool requires JavaScript to process images in your
       browser.</noscript
     >

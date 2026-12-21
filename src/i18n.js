@@ -32,6 +32,10 @@ export const defaultMessages = {
   'meta.title': 'Cut Picture - Private image grid cutter',
   'meta.description':
     'Cut a picture into a customizable grid and download every piece privately in your browser.',
+  'meta.keywords':
+    'image grid cutter, image splitter, split image into tiles, PNG tiles, ZIP download',
+  'app.noscript':
+    'This tool requires JavaScript to process images in your browser.',
   'app.eyebrow': 'Private, browser-based image slicing',
   'app.title': 'Cut Picture',
   'app.intro':
@@ -159,4 +163,35 @@ export function translate(messages, key, replacements = {}) {
   return template.replace(/\{(\w+)\}/g, (match, name) =>
     Object.hasOwn(replacements, name) ? String(replacements[name]) : match,
   );
+}
+
+export function localePage(locale) {
+  return locale === defaultLocale ? './' : `${locale}.html`;
+}
+
+export function translateElements(root, messages) {
+  root.querySelectorAll('[data-i18n]').forEach((element) => {
+    element.textContent = translate(
+      messages,
+      element.dataset.i18n,
+      element.dataset,
+    );
+  });
+  for (const attribute of ['aria-label', 'title', 'content']) {
+    const key = `data-i18n-${attribute}`;
+    root.querySelectorAll(`[${key}]`).forEach((element) => {
+      element.setAttribute(
+        attribute,
+        translate(messages, element.getAttribute(key), element.dataset),
+      );
+    });
+  }
+}
+
+export function translatePage(doc, locale, messages) {
+  doc.documentElement.lang = locale;
+  doc.documentElement.dir = ['ar', 'fa'].includes(locale) ? 'rtl' : 'ltr';
+  const canonical = doc.querySelector('link[rel="canonical"]');
+  canonical.href = new URL(localePage(locale), canonical.href).href;
+  translateElements(doc, messages);
 }

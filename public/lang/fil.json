@@ -1,6 +1,8 @@
 {
   "meta.title": "Gupitin ang Larawan - Pribadong grid cutter",
   "meta.description": "Gupitin ang larawan sa nako-customize na grid at i-download ang bawat bahagi nang pribado sa browser.",
+  "meta.keywords": "paggupit ng larawan, paghahati ng larawan sa grid, mga larawang PNG, pag-download ng ZIP",
+  "app.noscript": "Kailangan ng tool na ito ang JavaScript para magproseso ng mga larawan sa iyong browser.",
   "app.eyebrow": "Pribadong paggupit ng larawan sa browser",
   "app.title": "Gupitin ang Larawan",
   "app.intro": "Hatiin ang larawan sa eksaktong grid, tingnan ang bawat tile, at mag-download ng isang ZIP. Hindi umaalis sa device na ito ang larawan.",

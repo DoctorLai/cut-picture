@@ -1,6 +1,8 @@
 {
   "meta.title": "Cut Picture - Private image grid cutter",
   "meta.description": "Cut a picture into a customizable grid and download every piece privately in your browser.",
+  "meta.keywords": "image grid cutter, image splitter, split image into tiles, PNG tiles, ZIP download",
+  "app.noscript": "This tool requires JavaScript to process images in your browser.",
   "app.eyebrow": "Private, browser-based image slicing",
   "app.title": "Cut Picture",
   "app.intro": "Split a picture into a precise grid, preview every tile, and download one ZIP. Your image never leaves this device.",

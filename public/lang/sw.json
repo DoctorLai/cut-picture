@@ -1,6 +1,8 @@
 {
   "meta.title": "Kata Picha - Kikataji binafsi cha gridi",
   "meta.description": "Kata picha katika gridi inayoweza kubadilishwa na upakue kila kipande kwa faragha kwenye kivinjari.",
+  "meta.keywords": "kukata picha, kugawa picha kwa gridi, vipande vya PNG, kupakua ZIP",
+  "app.noscript": "Zana hii inahitaji JavaScript ili kuchakata picha kwenye kivinjari chako.",
   "app.eyebrow": "Kukata picha kwa faragha kwenye kivinjari",
   "app.title": "Kata Picha",
   "app.intro": "Gawanya picha katika gridi sahihi, hakiki kila kipande, kisha upakue ZIP moja. Picha haiondoki kwenye kifaa hiki.",

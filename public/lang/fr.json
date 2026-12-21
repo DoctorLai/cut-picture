@@ -1,6 +1,8 @@
 {
   "meta.title": "Découper une image - Découpeur privé en grille",
   "meta.description": "Découpez une image selon une grille personnalisable et téléchargez chaque partie de façon privée dans votre navigateur.",
+  "meta.keywords": "découpage d’image, diviser une image en grille, tuiles PNG, téléchargement ZIP",
+  "app.noscript": "Cet outil nécessite JavaScript pour traiter les images dans votre navigateur.",
   "app.eyebrow": "Découpage d’image privé dans le navigateur",
   "app.title": "Découper une image",
   "app.intro": "Divisez une image selon une grille précise, prévisualisez chaque tuile et téléchargez une seule archive ZIP. L’image ne quitte jamais cet appareil.",
