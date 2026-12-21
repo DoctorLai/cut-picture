@@ -32,7 +32,8 @@ production build. All four coverage categories must remain at or above 80%.
 Locale files are stored in `public/lang/<locale>.json`. When adding or changing
 messages:
 
-1. Update `defaultMessages` in `src/i18n.js` and `public/lang/en.json`.
+1. Update `defaultMessages` in `src/i18n.js` and `public/lang/en.json`. Keep
+   the English fallback text and metadata in `index.html` in sync.
 2. Add the same key to every locale file.
 3. Preserve placeholders exactly, including braces such as `{name}`.
 4. Run `npm run validate:locales`.

@@ -1,6 +1,8 @@
 {
   "meta.title": "Bild schneiden - Privater Bildraster-Schneider",
   "meta.description": "Schneide ein Bild in ein anpassbares Raster und lade alle Teile privat im Browser herunter.",
+  "meta.keywords": "Bild teilen, Bild in Raster schneiden, Bildkacheln, PNG-Dateien, ZIP-Download",
+  "app.noscript": "Dieses Werkzeug benötigt JavaScript, um Bilder in deinem Browser zu verarbeiten.",
   "app.eyebrow": "Private Bildaufteilung im Browser",
   "app.title": "Bild schneiden",
   "app.intro": "Teile ein Bild in ein präzises Raster, prüfe jede Kachel und lade eine ZIP-Datei herunter. Das Bild verlässt dieses Gerät nie.",

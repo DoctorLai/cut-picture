@@ -1,6 +1,8 @@
 {
   "meta.title": "Resmi Kes - Özel görsel ızgara kesici",
   "meta.description": "Bir resmi özelleştirilebilir bir ızgaraya bölün ve her parçayı tarayıcınızda gizlilikle indirin.",
+  "meta.keywords": "resim kesme, fotoğrafı ızgaraya bölme, PNG parçaları, ZIP indirme",
+  "app.noscript": "Bu araç, tarayıcınızda resimleri işlemek için JavaScript gerektirir.",
   "app.eyebrow": "Tarayıcıda özel görsel dilimleme",
   "app.title": "Resmi Kes",
   "app.intro": "Bir resmi hassas bir ızgaraya bölün, her parçayı önizleyin ve tek bir ZIP indirin. Resim bu cihazdan hiç ayrılmaz.",

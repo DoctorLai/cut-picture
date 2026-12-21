@@ -1,6 +1,8 @@
 {
   "meta.title": "Cortar imagem - Cortador privado em grade",
   "meta.description": "Corte uma imagem em uma grade personalizável e baixe cada parte com privacidade no navegador.",
+  "meta.keywords": "cortar imagem, dividir foto em grade, partes da imagem em PNG, baixar ZIP",
+  "app.noscript": "Esta ferramenta precisa de JavaScript para processar imagens no seu navegador.",
   "app.eyebrow": "Recorte privado de imagens no navegador",
   "app.title": "Cortar imagem",
   "app.intro": "Divida uma imagem em uma grade precisa, visualize cada parte e baixe um único ZIP. A imagem nunca sai deste dispositivo.",

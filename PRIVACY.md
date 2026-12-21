@@ -43,9 +43,10 @@ leaving the app.
 The deployed app loads Google Analytics through
 `https://doctorlai.github.io/ga.js`, which starts Google Tag Manager on HTTPS
 pages, and Google AdSense from `pagead2.googlesyndication.com`. Google may
-receive the page address, including the shared settings in its query string,
-along with IP address, browser and device details, page interactions, and ad
-events. These services may set cookies or use similar identifiers under
+receive the page address, including the language path and any shared settings
+in the query string, along with IP address, browser and device details, page
+interactions, and ad events. These services may set cookies or use similar
+identifiers under
 [Google's Privacy Policy](https://policies.google.com/privacy) and
 [How Google uses information from sites or apps that use our services](https://policies.google.com/technologies/partner-sites).
 They do not receive images, filenames, or generated tiles from the app.

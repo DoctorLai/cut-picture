@@ -1,6 +1,8 @@
 {
   "meta.title": "Cắt ảnh - Công cụ cắt lưới riêng tư",
   "meta.description": "Cắt ảnh thành lưới tùy chỉnh và tải từng phần xuống riêng tư ngay trong trình duyệt.",
+  "meta.keywords": "cắt ảnh, chia ảnh theo lưới, chia nhỏ ảnh, ảnh PNG, tải tệp ZIP",
+  "app.noscript": "Công cụ này cần JavaScript để xử lý ảnh trong trình duyệt của bạn.",
   "app.eyebrow": "Cắt ảnh riêng tư trong trình duyệt",
   "app.title": "Cắt ảnh",
   "app.intro": "Chia ảnh thành lưới chính xác, xem trước từng ô và tải xuống một tệp ZIP. Ảnh không bao giờ rời khỏi thiết bị này.",

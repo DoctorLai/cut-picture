@@ -1,6 +1,8 @@
 {
   "meta.title": "Cortar imagen - Cortador privado de cuadrículas",
   "meta.description": "Corta una imagen en una cuadrícula personalizable y descarga cada pieza de forma privada en tu navegador.",
+  "meta.keywords": "cortar imágenes, dividir imagen en cuadrícula, mosaico de imágenes, archivos PNG, descarga ZIP",
+  "app.noscript": "Esta herramienta necesita JavaScript para procesar imágenes en tu navegador.",
   "app.eyebrow": "Corte de imágenes privado en el navegador",
   "app.title": "Cortar imagen",
   "app.intro": "Divide una imagen en una cuadrícula precisa, previsualiza cada pieza y descarga un único ZIP. La imagen nunca sale de este dispositivo.",

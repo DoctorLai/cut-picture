@@ -1,6 +1,8 @@
 {
   "meta.title": "Afbeelding knippen - Privé rasterknipper",
   "meta.description": "Knip een afbeelding in een aanpasbaar raster en download elk deel privé in je browser.",
+  "meta.keywords": "afbeelding splitsen, foto in een raster knippen, PNG-tegels, ZIP-download",
+  "app.noscript": "Deze tool heeft JavaScript nodig om afbeeldingen in je browser te verwerken.",
   "app.eyebrow": "Privé afbeeldingen knippen in de browser",
   "app.title": "Afbeelding knippen",
   "app.intro": "Verdeel een afbeelding in een nauwkeurig raster, bekijk elke tegel en download één ZIP-bestand. Je afbeelding verlaat dit apparaat nooit.",

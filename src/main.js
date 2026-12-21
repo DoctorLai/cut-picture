@@ -18,6 +18,8 @@ import {
   normalizeLocale,
   supportedLocales,
   translate,
+  translateElements,
+  translatePage,
 } from './i18n.js';
 import { getSettingsUrl, getUrlSettings } from './url-settings.js';
 
@@ -78,7 +80,6 @@ export function createCutPictureApp(options = {}) {
     'imageDetails',
     'imageInfo',
     'languageSelect',
-    'metaDescription',
     'pieceCount',
     'piecesGrid',
     'rowsInput',
@@ -141,7 +142,7 @@ export function createCutPictureApp(options = {}) {
     };
     return {
       ...persistedSettings,
-      ...getUrlSettings(location?.search ?? ''),
+      ...getUrlSettings(location?.search ?? '', location?.pathname),
     };
   }
 
@@ -164,10 +165,12 @@ export function createCutPictureApp(options = {}) {
     }
   }
 
-  function syncUrlSettings() {
+  function syncUrlSettings(updateQuery = true) {
     try {
-      const nextUrl = getSettingsUrl(location.href, settings);
-      history.replaceState(history.state, '', nextUrl);
+      const nextUrl = getSettingsUrl(location.href, settings, updateQuery);
+      if (nextUrl !== location.href) {
+        history.replaceState(history.state, '', nextUrl);
+      }
     } catch {
       return;
     }
@@ -214,46 +217,12 @@ export function createCutPictureApp(options = {}) {
   }
 
   function applyTranslations() {
-    rootDocument.title = translate(messages, 'meta.title');
-    elements.metaDescription.content = translate(messages, 'meta.description');
-    rootDocument.querySelectorAll('[data-i18n]').forEach((element) => {
-      element.textContent = translate(messages, element.dataset.i18n);
-    });
-    rootDocument
-      .querySelectorAll('[data-i18n-aria-label]')
-      .forEach((element) => {
-        element.setAttribute(
-          'aria-label',
-          translate(messages, element.dataset.i18nAriaLabel),
-        );
-      });
-    rootDocument.querySelectorAll('[data-i18n-title]').forEach((element) => {
-      element.title = translate(messages, element.dataset.i18nTitle);
-    });
+    translatePage(rootDocument, settings.locale, messages);
     for (const [element, message] of liveMessages) {
       element.textContent = message.key
         ? translate(messages, message.key, message.replacements)
         : '';
     }
-    rootDocument.querySelectorAll('.tile-download').forEach((button) => {
-      button.textContent = translate(messages, 'download.tile');
-      button.setAttribute(
-        'aria-label',
-        translate(messages, 'download.tileLabel', {
-          row: button.dataset.row,
-          column: button.dataset.column,
-        }),
-      );
-    });
-    rootDocument.querySelectorAll('.tile-card canvas').forEach((canvas) => {
-      canvas.setAttribute(
-        'aria-label',
-        translate(messages, 'tile.position', {
-          row: canvas.dataset.row,
-          column: canvas.dataset.column,
-        }),
-      );
-    });
     applyTheme();
     updatePieceCount();
   }
@@ -279,20 +248,15 @@ export function createCutPictureApp(options = {}) {
     settings.locale = result.locale;
     messages = result.messages;
     elements.languageSelect.value = settings.locale;
-    rootDocument.documentElement.lang = settings.locale;
-    rootDocument.documentElement.dir = ['ar', 'fa'].includes(settings.locale)
-      ? 'rtl'
-      : 'ltr';
     applyTranslations();
     if (persist && result.locale !== requestedLocale) {
       saveSettings();
       syncUrlSettings();
-    } else if (
-      !persist &&
-      result.locale !== requestedLocale &&
-      getUrlSettings(location?.search ?? '').locale === requestedLocale
-    ) {
-      syncUrlSettings();
+    } else if (!persist) {
+      const correctFailedQuery =
+        result.locale !== requestedLocale &&
+        getUrlSettings(location?.search ?? '').locale === requestedLocale;
+      syncUrlSettings(correctFailedQuery);
     }
     return settings.locale;
   }
@@ -496,25 +460,21 @@ export function createCutPictureApp(options = {}) {
 
           const card = rootDocument.createElement('article');
           card.className = 'tile-card';
+          const coordinates = { row: row + 1, column: col + 1 };
           canvas.setAttribute('role', 'img');
-          canvas.dataset.row = row + 1;
-          canvas.dataset.column = col + 1;
-          canvas.setAttribute(
-            'aria-label',
-            translate(messages, 'tile.position', {
-              row: row + 1,
-              column: col + 1,
-            }),
-          );
+          Object.assign(canvas.dataset, coordinates, {
+            i18nAriaLabel: 'tile.position',
+          });
 
           const meta = rootDocument.createElement('div');
           meta.className = 'tile-meta';
           const label = rootDocument.createElement('span');
+          const position = rootDocument.createElement('span');
+          Object.assign(position.dataset, coordinates, {
+            i18n: 'tile.position',
+          });
           label.append(
-            translate(messages, 'tile.position', {
-              row: row + 1,
-              column: col + 1,
-            }),
+            position,
             rootDocument.createElement('br'),
             `${bounds.width} × ${bounds.height}px`,
           );
@@ -522,16 +482,10 @@ export function createCutPictureApp(options = {}) {
           const button = rootDocument.createElement('button');
           button.className = 'tile-download';
           button.type = 'button';
-          button.dataset.row = row + 1;
-          button.dataset.column = col + 1;
-          button.textContent = translate(messages, 'download.tile');
-          button.setAttribute(
-            'aria-label',
-            translate(messages, 'download.tileLabel', {
-              row: row + 1,
-              column: col + 1,
-            }),
-          );
+          Object.assign(button.dataset, coordinates, {
+            i18n: 'download.tile',
+            i18nAriaLabel: 'download.tileLabel',
+          });
           button.addEventListener('click', () => {
             void downloadCanvas(canvas, fileName);
           });
@@ -541,6 +495,7 @@ export function createCutPictureApp(options = {}) {
           fragment.append(card);
         }
       }
+      translateElements(fragment, messages);
       elements.piecesGrid.append(fragment);
       elements.downloadAll.disabled = isDownloading;
     } catch {

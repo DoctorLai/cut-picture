@@ -1,6 +1,8 @@
 {
   "meta.title": "Przytnij obraz - Prywatne cięcie na siatkę",
   "meta.description": "Podziel obraz według własnej siatki i pobierz każdą część prywatnie w przeglądarce.",
+  "meta.keywords": "cięcie obrazu, podział zdjęcia według siatki, kafelki PNG, pobieranie ZIP",
+  "app.noscript": "To narzędzie wymaga JavaScriptu do przetwarzania obrazów w przeglądarce.",
   "app.eyebrow": "Prywatne dzielenie obrazów w przeglądarce",
   "app.title": "Przytnij obraz",
   "app.intro": "Podziel obraz na precyzyjną siatkę, sprawdź każdy fragment i pobierz jedno archiwum ZIP. Obraz nigdy nie opuszcza tego urządzenia.",

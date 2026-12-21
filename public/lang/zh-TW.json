@@ -1,6 +1,8 @@
 {
   "meta.title": "圖片切割 - 隱私圖片網格切割工具",
   "meta.description": "在瀏覽器中將圖片切割為自訂網格，並私密地下載每個分塊。",
+  "meta.keywords": "圖片切割, 圖片分割, 網格切圖, 九宮格切圖, PNG 圖片, ZIP 下載",
+  "app.noscript": "此工具需要啟用 JavaScript 才能在瀏覽器中處理圖片。",
   "app.eyebrow": "瀏覽器本機隱私圖片切割",
   "app.title": "圖片切割",
   "app.intro": "將圖片精確劃分為網格，預覽每個分塊並下載一個 ZIP 檔案。圖片始終保留在此裝置上。",

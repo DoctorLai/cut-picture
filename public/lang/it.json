@@ -1,6 +1,8 @@
 {
   "meta.title": "Taglia immagine - Ritaglio privato a griglia",
   "meta.description": "Taglia un’immagine in una griglia personalizzabile e scarica ogni parte privatamente nel browser.",
+  "meta.keywords": "tagliare immagini, dividere una foto in griglia, riquadri PNG, download ZIP",
+  "app.noscript": "Questo strumento richiede JavaScript per elaborare le immagini nel browser.",
   "app.eyebrow": "Ritaglio privato delle immagini nel browser",
   "app.title": "Taglia immagine",
   "app.intro": "Dividi un’immagine in una griglia precisa, visualizza ogni tassello e scarica un unico ZIP. L’immagine non lascia mai questo dispositivo.",

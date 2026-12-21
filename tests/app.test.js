@@ -221,6 +221,45 @@ describe('settings and localization', () => {
     expect(harness.history.replaceState).not.toHaveBeenCalled();
   });
 
+  it.each([
+    ['zh-CN.html', ''],
+    ['', '&lang=zh-CN'],
+    ['fr.html', '&lang=zh-Hans'],
+  ])(
+    'opens %s with %s in Chinese and keeps settings out of the canonical URL',
+    async (pathName, lang) => {
+      const messages = JSON.parse(readFileSync('public/lang/zh-CN.json'));
+      const base = 'https://example.test/cut-picture/';
+      const query = `?campaign=a%20b&width=4${lang}#main`;
+      const harness = createHarness({
+        url: `${base}${pathName}${query}`,
+        storedSettings: JSON.stringify({ locale: 'de' }),
+        fetchImpl: vi
+          .fn()
+          .mockResolvedValue({ ok: true, json: async () => messages }),
+      });
+      await harness.app.ready;
+
+      const canonical = document.querySelector('link[rel="canonical"]');
+      expect(harness.location.href).toBe(`${base}zh-CN.html${query}`);
+      expect(canonical.href).toBe(
+        'https://doctorlai.github.io/cut-picture/zh-CN.html',
+      );
+      expect(document.title).toBe(messages['meta.title']);
+      expect(document.querySelector('meta[name="keywords"]').content).toBe(
+        messages['meta.keywords'],
+      );
+      expect(document.querySelector('meta[name="description"]').content).toBe(
+        messages['meta.description'],
+      );
+
+      await harness.app.setLocale('en');
+      expect(harness.location.pathname).toBe('/cut-picture/');
+      expect(harness.location.searchParams.get('width')).toBe('4');
+      expect(canonical.href).toBe('https://doctorlai.github.io/cut-picture/');
+    },
+  );
+
   it('falls back to each stored setting when its URL value is invalid', async () => {
     const harness = createHarness({
       storedSettings: JSON.stringify({
@@ -314,7 +353,10 @@ describe('settings and localization', () => {
             }
           : { 'app.title': 'Découper une image' },
     }));
-    const harness = createHarness({ fetchImpl });
+    const harness = createHarness({
+      fetchImpl,
+      url: 'https://example.test/cut-picture/',
+    });
     await harness.app.ready;
 
     const languageSelect = document.querySelector('#languageSelect');
@@ -331,10 +373,12 @@ describe('settings and localization', () => {
       'اشترِ لي قهوة',
     );
     expect(harness.location.searchParams.get('lang')).toBe('ar');
+    expect(harness.location.pathname).toBe('/cut-picture/ar.html');
     expect(harness.location.searchParams.get('width')).toBe('3');
     expect(harness.location.searchParams.get('height')).toBe('3');
 
     await harness.app.setLocale('fr');
+    expect(harness.location.pathname).toBe('/cut-picture/fr.html');
     expect(document.querySelector('h1').textContent).toBe('Découper une image');
     expect(document.documentElement.dir).toBe('ltr');
     expect(harness.app.getSettings().locale).toBe('fr');
@@ -553,6 +597,12 @@ describe('image loading and rendering', () => {
     expect(
       document.querySelector('.tile-card canvas').getAttribute('aria-label'),
     ).toBe('الصف 1، العمود 1');
+    expect(document.querySelector('.tile-meta span').textContent).toContain(
+      'الصف 1، العمود 1',
+    );
+    expect(document.querySelector('#fileStatus').textContent).toBe(
+      'Loaded tiny:image.png',
+    );
   });
 
   it('ignores stale loads and clears the preview after the latest image fails', async () => {

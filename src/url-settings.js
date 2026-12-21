@@ -1,5 +1,10 @@
 import { parseGridValue } from './core.js';
-import { defaultLocale, normalizeLocale } from './i18n.js';
+import {
+  defaultLocale,
+  localePage,
+  normalizeLocale,
+  supportedLocales,
+} from './i18n.js';
 
 function parseLocale(value) {
   if (!value) {
@@ -40,12 +45,20 @@ function parseDimension(value) {
   return parseGridValue(parsed);
 }
 
-export function getUrlSettings(search) {
+export function getPageLocale(pathname) {
+  return supportedLocales.find(
+    ({ code }) =>
+      code !== defaultLocale && pathname.endsWith(`/${localePage(code)}`),
+  );
+}
+
+export function getUrlSettings(search, pathname = '') {
   const parameters = new URLSearchParams(search);
   const settings = {};
   const rows = parseDimension(parameters.get('height'));
   const cols = parseDimension(parameters.get('width'));
-  const locale = parseLocale(parameters.get('lang'));
+  const locale =
+    parseLocale(parameters.get('lang')) ?? getPageLocale(pathname)?.code;
 
   if (rows !== null) {
     settings.rows = rows;
@@ -53,15 +66,26 @@ export function getUrlSettings(search) {
   if (cols !== null) {
     settings.cols = cols;
   }
-  if (locale !== null) {
+  if (locale) {
     settings.locale = locale;
   }
 
   return settings;
 }
 
-export function getSettingsUrl(href, settings) {
+export function getSettingsUrl(href, settings, updateQuery = true) {
   const url = new URL(href);
+  if (
+    url.pathname.endsWith('/') ||
+    url.pathname.endsWith('/index.html') ||
+    getPageLocale(url.pathname)
+  ) {
+    url.pathname = new URL(localePage(settings.locale), url).pathname;
+  }
+  if (!updateQuery) {
+    return url.href;
+  }
+
   const shareableKeys = new Set(['lang', 'width', 'height']);
   const preservedParameters = url.search
     .slice(1)

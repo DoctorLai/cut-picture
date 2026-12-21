@@ -17,13 +17,12 @@
 [![Open issues](https://img.shields.io/github/issues/doctorlai/cut-picture)](https://github.com/doctorlai/cut-picture/issues)
 [![Open pull requests](https://img.shields.io/github/issues-pr/doctorlai/cut-picture)](https://github.com/doctorlai/cut-picture/pulls)
 [![Privacy: local processing](https://img.shields.io/badge/privacy-local_processing-096b55)](PRIVACY.md)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/doctorlai/cut-picture)
 
 Cut Picture splits an image into a precise row-by-column grid in the browser.
 Preview each tile, download individual PNG files, or package the complete grid
 into one ZIP. Images are processed locally and are never uploaded by the app.
 
-**Live app:** <https://doctorlai.github.io/cut-picture/>
+**Live app:** <https://doctorlai.github.io/cut-picture/> | [Ask DeepWiki](https://deepwiki.com/doctorlai/cut-picture)
 
 ## Features
 
@@ -58,13 +57,15 @@ The address bar updates when the language or grid changes, so the current setup
 can be shared as a link:
 
 ```text
-https://doctorlai.github.io/cut-picture/?lang=zh-CN&width=4&height=3
+https://doctorlai.github.io/cut-picture/zh-CN.html?lang=zh-CN&width=4&height=3
 ```
 
 `width` is the number of columns and `height` is the number of rows. Each value
-is limited to 1–20. URL values take precedence over the corresponding browser
-preference; omitted or invalid parameters fall back to local storage. Other
-query parameters and URL fragments are preserved.
+is limited to 1–20. Missing or invalid dimensions fall back to the saved
+settings. A valid `lang` overrides the page language, so older links such as
+`?lang=zh-CN` still work. The home page uses the saved language or the browser
+language when `lang` is absent. Other query parameters and URL fragments are
+preserved.
 
 ## Languages
 
@@ -72,6 +73,13 @@ The interface supports Arabic, Bengali, Chinese (Simplified and Traditional),
 Dutch, English, Filipino, French, German, Hindi, Indonesian, Italian, Japanese,
 Korean, Persian, Polish, Portuguese (Brazil), Punjabi, Russian, Spanish,
 Swahili, Thai, Turkish, Ukrainian, and Vietnamese.
+
+The build writes English to `index.html` and each translation to a separate
+file, such as [Simplified Chinese](https://doctorlai.github.io/cut-picture/zh-CN.html).
+Each file contains translated text, a title, a description, keywords, a
+canonical URL without settings, and links to the other languages. GitHub Pages
+serves the same file regardless of the query string. Open the language-specific
+URL to see its translation in **View Source**.
 
 Translations live in [`public/lang`](public/lang). Every locale is checked
 against the English message keys and interpolation placeholders during tests.

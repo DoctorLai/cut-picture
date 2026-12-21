@@ -1,7 +1,16 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
+import { JSDOM } from 'jsdom';
 import { defineConfig } from 'vite';
+
+import {
+  defaultLocale,
+  localePage,
+  supportedLocales,
+  translatePage,
+} from './src/i18n.js';
+import { getPageLocale } from './src/url-settings.js';
 
 // Google AdSense, added to production builds only. Edit these defaults or
 // override them per build with ADSENSE_ENABLED=true|false and ADSENSE_CLIENT.
@@ -55,12 +64,69 @@ export function adsensePlugin({ enabled, client }) {
   };
 }
 
+function createPageRenderer(html) {
+  const dom = new JSDOM(html);
+  const { document } = dom.window;
+  const base = document.querySelector('link[rel="canonical"]').href;
+  for (const { code } of [...supportedLocales, { code: 'x-default' }]) {
+    const link = document.createElement('link');
+    link.rel = 'alternate';
+    link.hreflang = code;
+    link.href =
+      code === 'x-default' ? base : new URL(localePage(code), base).href;
+    document.head.append('  ', link, '\n  ');
+  }
+
+  return ({ code, label }) => {
+    const messages = JSON.parse(
+      readFileSync(new URL(`./public/lang/${code}.json`, import.meta.url)),
+    );
+    translatePage(document, code, messages);
+    const option = document.querySelector('#languageSelect option');
+    option.value = code;
+    option.textContent = label;
+    return dom.serialize();
+  };
+}
+
+function localizedPagesPlugin() {
+  return {
+    name: 'cut-picture-localized-pages',
+    enforce: 'post',
+    transformIndexHtml(html, { server, originalUrl, path }) {
+      if (server) {
+        const pathname = (originalUrl ?? path).split('?')[0];
+        const locale =
+          getPageLocale(pathname) ??
+          supportedLocales.find(({ code }) => code === defaultLocale);
+        return createPageRenderer(html)(locale);
+      }
+    },
+    generateBundle(_, bundle) {
+      const index = bundle['index.html'];
+      const render = createPageRenderer(index.source);
+      for (const locale of supportedLocales) {
+        const source = render(locale);
+        if (locale.code === defaultLocale) {
+          index.source = source;
+        } else {
+          this.emitFile({
+            type: 'asset',
+            fileName: localePage(locale.code),
+            source,
+          });
+        }
+      }
+    },
+  };
+}
+
 export default defineConfig({
   base: './',
   define: {
     __APP_VERSION__: JSON.stringify(`${versionDate} (${getRevision()})`),
   },
-  plugins: [adsensePlugin(adsense)],
+  plugins: [adsensePlugin(adsense), localizedPagesPlugin()],
   build: {
     emptyOutDir: true,
     sourcemap: true,

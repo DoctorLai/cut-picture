@@ -1,6 +1,8 @@
 {
   "meta.title": "Potong Gambar - Pemotong kisi privat",
   "meta.description": "Potong gambar menjadi kisi yang dapat disesuaikan dan unduh setiap bagian secara privat di browser.",
+  "meta.keywords": "potong gambar, bagi foto menjadi kisi, potongan gambar PNG, unduh ZIP",
+  "app.noscript": "Alat ini memerlukan JavaScript untuk memproses gambar di browser Anda.",
   "app.eyebrow": "Pemotongan gambar privat di browser",
   "app.title": "Potong Gambar",
   "app.intro": "Bagi gambar menjadi kisi yang presisi, tinjau setiap bagian, lalu unduh satu ZIP. Gambar tidak pernah meninggalkan perangkat ini.",
