@@ -42,7 +42,9 @@
   "preview.countOne": "1 część z siatki {rows} × {columns}.",
   "tile.position": "Wiersz {row}, kolumna {column}",
   "privacy.note": "Obrazy są przetwarzane lokalnie i nigdy nie są przesyłane.",
+  "privacy.policy": "Polityka prywatności",
   "support.buyMeACoffee": "Postaw mi kawę",
   "navigation.skip": "Przejdź do narzędzia cięcia obrazów",
+  "navigation.tutorial": "Samouczek",
   "version.label": "Wersja"
 }

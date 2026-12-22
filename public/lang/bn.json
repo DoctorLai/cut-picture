@@ -42,7 +42,9 @@
   "preview.countOne": "{rows} × {columns} গ্রিড থেকে 1টি অংশ।",
   "tile.position": "সারি {row}, কলাম {column}",
   "privacy.note": "ছবিগুলো স্থানীয়ভাবে প্রক্রিয়া করা হয় এবং কখনও আপলোড করা হয় না।",
+  "privacy.policy": "গোপনীয়তা নীতি",
   "support.buyMeACoffee": "আমাকে এক কাপ কফি কিনে দিন",
   "navigation.skip": "ছবি কাটার টুলে যান",
+  "navigation.tutorial": "টিউটোরিয়াল",
   "version.label": "সংস্করণ"
 }

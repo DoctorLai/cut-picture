@@ -42,7 +42,9 @@
   "preview.countOne": "1 partie dans une grille de {rows} × {columns}.",
   "tile.position": "Ligne {row}, colonne {column}",
   "privacy.note": "Les images sont traitées localement et ne sont jamais envoyées.",
+  "privacy.policy": "Politique de confidentialité",
   "support.buyMeACoffee": "Offrez-moi un café",
   "navigation.skip": "Accéder au découpeur d’image",
+  "navigation.tutorial": "Tutoriel",
   "version.label": "Version"
 }

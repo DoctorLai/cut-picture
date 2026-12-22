@@ -42,7 +42,9 @@
   "preview.countOne": "1 ส่วนจากตาราง {rows} × {columns}",
   "tile.position": "แถว {row} คอลัมน์ {column}",
   "privacy.note": "รูปภาพจะถูกประมวลผลในเครื่องและไม่ถูกอัปโหลด",
+  "privacy.policy": "นโยบายความเป็นส่วนตัว",
   "support.buyMeACoffee": "เลี้ยงกาแฟฉัน",
   "navigation.skip": "ไปยังเครื่องมือตัดรูปภาพ",
+  "navigation.tutorial": "วิธีใช้",
   "version.label": "เวอร์ชัน"
 }

@@ -94,7 +94,7 @@ function localizedPagesPlugin() {
     name: 'cut-picture-localized-pages',
     enforce: 'post',
     transformIndexHtml(html, { server, originalUrl, path }) {
-      if (server) {
+      if (server && path === '/index.html') {
         const pathname = (originalUrl ?? path).split('?')[0];
         const locale =
           getPageLocale(pathname) ??
@@ -121,14 +121,38 @@ function localizedPagesPlugin() {
   };
 }
 
+function sitemapPlugin() {
+  return {
+    name: 'cut-picture-sitemap',
+    enforce: 'post',
+    generateBundle(_, bundle) {
+      const urls = Object.values(bundle)
+        .filter(({ fileName }) => fileName.endsWith('.html'))
+        .map(({ source }) => source.match(/rel="canonical"\s+href="(.+?)"/)[1])
+        .sort();
+      this.emitFile({
+        type: 'asset',
+        fileName: 'sitemap.xml',
+        source: [
+          '<?xml version="1.0" encoding="UTF-8"?>',
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+          ...urls.map((url) => `  <url><loc>${url}</loc></url>`),
+          '</urlset>\n',
+        ].join('\n'),
+      });
+    },
+  };
+}
+
 export default defineConfig({
   base: './',
   define: {
     __APP_VERSION__: JSON.stringify(`${versionDate} (${getRevision()})`),
   },
-  plugins: [adsensePlugin(adsense), localizedPagesPlugin()],
+  plugins: [adsensePlugin(adsense), localizedPagesPlugin(), sitemapPlugin()],
   build: {
     emptyOutDir: true,
+    rolldownOptions: { input: ['index.html', 'docs/index.html'] },
     sourcemap: true,
   },
 });

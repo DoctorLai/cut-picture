@@ -42,7 +42,9 @@
   "preview.countOne": "{rows} × {columns} ızgaradan 1 parça.",
   "tile.position": "{row}. satır, {column}. sütun",
   "privacy.note": "Resimler yerel olarak işlenir ve hiçbir zaman yüklenmez.",
+  "privacy.policy": "Gizlilik politikası",
   "support.buyMeACoffee": "Bana bir kahve ısmarla",
   "navigation.skip": "Resim kesiciye geç",
+  "navigation.tutorial": "Kullanım kılavuzu",
   "version.label": "Sürüm"
 }

@@ -42,7 +42,9 @@
   "preview.countOne": "1 bahagi mula sa {rows} × {columns} na grid.",
   "tile.position": "Row {row}, column {column}",
   "privacy.note": "Lokal na pinoproseso ang mga larawan at hindi kailanman ina-upload.",
+  "privacy.policy": "Patakaran sa privacy",
   "support.buyMeACoffee": "Ilibre mo ako ng kape",
   "navigation.skip": "Pumunta sa panggupit ng larawan",
+  "navigation.tutorial": "Tutorial",
   "version.label": "Bersyon"
 }

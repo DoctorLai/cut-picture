@@ -42,7 +42,9 @@
   "preview.countOne": "{rows} × {columns}グリッドの1個のピース。",
   "tile.position": "{row}行、{column}列",
   "privacy.note": "画像はローカルで処理され、アップロードされません。",
+  "privacy.policy": "プライバシーポリシー",
   "support.buyMeACoffee": "コーヒーをごちそうする",
   "navigation.skip": "画像分割ツールへ移動",
+  "navigation.tutorial": "使い方",
   "version.label": "バージョン"
 }

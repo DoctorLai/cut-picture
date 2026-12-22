@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Split a picture into a grid of PNG tiles in your browser: choose an image, set the rows and columns, check the preview, and download the tiles as a ZIP."
+    />
+    <meta
+      name="keywords"
+      content="split image into grid, cut picture into tiles, image splitter tutorial, 3x3 photo grid, PNG tiles, ZIP download"
+    />
+    <link
+      rel="canonical"
+      href="https://doctorlai.github.io/cut-picture/docs/"
+    />
+    <title>Cut Picture tutorial - Split an image into a grid</title>
+    <script async src="https://doctorlai.github.io/ga.js"></script>
+    <script>
+      if (matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    </script>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <style>
+      main {
+        line-height: 1.6;
+      }
+
+      main h2 {
+        margin: 28px 0 8px;
+      }
+
+      main h2:first-child {
+        margin-top: 0;
+      }
+
+      img {
+        max-width: 100%;
+        height: auto;
+        border: 1px solid var(--border);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand-copy">
+        <h1>Cut Picture tutorial</h1>
+        <p class="intro">
+          Split a picture into a grid of PNG tiles in four steps. Everything
+          happens in your browser, so your picture is never uploaded.
+          <a href="../">Open Cut Picture</a>
+        </p>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <div class="tool-section upload-panel">
+        <h2>1. Choose a picture</h2>
+        <p>
+          Drop an image onto the upload area, or click it to browse your files.
+          PNG, JPEG, WebP, and any other format that your browser can open will
+          work. An animated image is cut as a still picture.
+        </p>
+
+        <h2>2. Customize the grid</h2>
+        <p>
+          Enter 1 to 20 rows and 1 to 20 columns. The ⇄ button swaps the two. If
+          the picture has fewer pixels than the grid has rows or columns, the
+          grid is reduced to fit.
+        </p>
+
+        <h2>3. Preview pieces</h2>
+        <p>
+          The preview updates when you change the grid. Each tile shows its row,
+          column, and size. If the picture does not divide evenly, some tiles
+          are one pixel larger than others, so nothing is cut off.
+        </p>
+        <img
+          src="./preview.webp"
+          width="600"
+          height="583"
+          alt="A sunset picture cut into 2 rows and 3 columns. Each of the six tiles shows its position, its size in pixels, and a Download button."
+        />
+
+        <h2>4. Download the tiles</h2>
+        <p>
+          <strong>Download</strong> saves one tile as a PNG.
+          <strong>Download all as ZIP</strong> saves every tile in one file.
+          File names include the position of each tile. For example, cutting
+          <code>sunset.jpg</code> into 2 rows and 3 columns creates
+          <code>sunset-2x3.zip</code>, and the tile in row 1, column 3 is named
+          <code>sunset-r01-c03.png</code>.
+        </p>
+      </div>
+      <aside class="tool-section controls-panel">
+        <h2>Save or share a grid</h2>
+        <p>
+          Cut Picture remembers your grid, language, and theme in your browser.
+          The page address also updates when you change the grid or language, so
+          you can bookmark it or send it to someone. It never includes your
+          picture. In the address, <code>width</code> is the number of columns
+          and <code>height</code> is the number of rows:
+        </p>
+        <ul>
+          <li>
+            <a href="../?width=3&amp;height=3">3 rows and 3 columns</a> for a
+            nine-tile photo grid
+          </li>
+          <li>
+            <a href="../?width=3&amp;height=1">1 row and 3 columns</a> for a
+            panorama split into three posts
+          </li>
+          <li>
+            <a href="../?width=2&amp;height=2">2 rows and 2 columns</a> for a
+            poster printed on four sheets
+          </li>
+        </ul>
+
+        <h2>Get help</h2>
+        <p>
+          See the
+          <a
+            href="https://github.com/doctorlai/cut-picture/blob/main/SUPPORT.md#common-problems"
+            >common problems</a
+          >
+          or
+          <a href="https://github.com/doctorlai/cut-picture/issues"
+            >open an issue</a
+          >
+          on GitHub.
+        </p>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        This page uses Google Analytics and may show Google AdSense ads. Both
+        use cookies.
+        <a href="https://github.com/doctorlai/cut-picture/blob/main/PRIVACY.md"
+          >Privacy policy</a
+        >
+        ·
+        <a href="https://adssettings.google.com/"
+          >Opt out of personalized ads</a
+        >
+      </p>
+      <p>
+        <a href="https://github.com/doctorlai/cut-picture">Source code</a>
+      </p>
+    </footer>
+  </body>
+</html>

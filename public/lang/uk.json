@@ -42,7 +42,9 @@
   "preview.countOne": "1 частина із сітки {rows} × {columns}.",
   "tile.position": "Рядок {row}, стовпець {column}",
   "privacy.note": "Зображення обробляються локально й ніколи не завантажуються на сервер.",
+  "privacy.policy": "Політика конфіденційності",
   "support.buyMeACoffee": "Пригостити мене кавою",
   "navigation.skip": "Перейти до інструмента розрізання",
+  "navigation.tutorial": "Посібник",
   "version.label": "Версія"
 }

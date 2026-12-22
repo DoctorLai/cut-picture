@@ -42,7 +42,9 @@
   "preview.countOne": "1 phần từ lưới {rows} × {columns}.",
   "tile.position": "Hàng {row}, cột {column}",
   "privacy.note": "Ảnh được xử lý cục bộ và không bao giờ được tải lên.",
+  "privacy.policy": "Chính sách quyền riêng tư",
   "support.buyMeACoffee": "Mời tôi một ly cà phê",
   "navigation.skip": "Đi đến công cụ cắt ảnh",
+  "navigation.tutorial": "Hướng dẫn",
   "version.label": "Phiên bản"
 }

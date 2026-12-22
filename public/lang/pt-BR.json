@@ -42,7 +42,9 @@
   "preview.countOne": "1 parte de uma grade {rows} × {columns}.",
   "tile.position": "Linha {row}, coluna {column}",
   "privacy.note": "As imagens são processadas localmente e nunca são enviadas.",
+  "privacy.policy": "Política de privacidade",
   "support.buyMeACoffee": "Pague-me um café",
   "navigation.skip": "Ir para o cortador de imagens",
+  "navigation.tutorial": "Tutorial",
   "version.label": "Versão"
 }

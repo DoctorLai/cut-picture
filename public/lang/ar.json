@@ -42,7 +42,9 @@
   "preview.countOne": "جزء واحد من شبكة {rows} × {columns}.",
   "tile.position": "الصف {row}، العمود {column}",
   "privacy.note": "تُعالج الصور محليًا ولا يتم رفعها مطلقًا.",
+  "privacy.policy": "سياسة الخصوصية",
   "support.buyMeACoffee": "اشترِ لي قهوة",
   "navigation.skip": "الانتقال إلى أداة قص الصور",
+  "navigation.tutorial": "دليل الاستخدام",
   "version.label": "الإصدار"
 }

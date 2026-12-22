@@ -8,6 +8,7 @@ import { createCutPictureApp } from '../src/main.js';
 const pageHtml = readFileSync(path.join(process.cwd(), 'index.html'), 'utf8');
 
 function createHarness({
+  html = pageHtml,
   storedSettings,
   storage = window.localStorage,
   prefersDark = false,
@@ -19,7 +20,7 @@ function createHarness({
   url = 'https://example.test/cutter',
 } = {}) {
   document.open();
-  document.write(pageHtml);
+  document.write(html);
   document.close();
   window.localStorage.clear();
   Object.defineProperty(window, 'matchMedia', {
@@ -259,6 +260,23 @@ describe('settings and localization', () => {
       expect(canonical.href).toBe('https://doctorlai.github.io/cut-picture/');
     },
   );
+
+  it('keeps the text of a translated page while its dictionary loads', () => {
+    createHarness({
+      html: pageHtml
+        .replace('No picture selected yet.', '尚未选择图片。')
+        .replace(/Settings are saved.+/, '设置会自动保存在此浏览器中。'),
+      url: 'https://example.test/cut-picture/zh-CN.html',
+      fetchImpl: vi.fn(() => new Promise(() => {})),
+    });
+
+    expect(document.querySelector('#fileStatus').textContent).toContain(
+      '尚未选择图片。',
+    );
+    expect(document.querySelector('#settingsStatus').textContent).toContain(
+      '设置会自动保存在此浏览器中。',
+    );
+  });
 
   it('falls back to each stored setting when its URL value is invalid', async () => {
     const harness = createHarness({

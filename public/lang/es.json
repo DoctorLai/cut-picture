@@ -42,7 +42,9 @@
   "preview.countOne": "1 pieza de una cuadrícula de {rows} × {columns}.",
   "tile.position": "Fila {row}, columna {column}",
   "privacy.note": "Las imágenes se procesan localmente y nunca se suben.",
+  "privacy.policy": "Política de privacidad",
   "support.buyMeACoffee": "Invítame a un café",
   "navigation.skip": "Ir al cortador de imágenes",
+  "navigation.tutorial": "Tutorial",
   "version.label": "Versión"
 }

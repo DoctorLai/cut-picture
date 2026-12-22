@@ -42,7 +42,9 @@
   "preview.countOne": "1 parte da una griglia {rows} × {columns}.",
   "tile.position": "Riga {row}, colonna {column}",
   "privacy.note": "Le immagini vengono elaborate localmente e non sono mai caricate online.",
+  "privacy.policy": "Informativa sulla privacy",
   "support.buyMeACoffee": "Offrimi un caffè",
   "navigation.skip": "Vai allo strumento di ritaglio",
+  "navigation.tutorial": "Tutorial",
   "version.label": "Versione"
 }
