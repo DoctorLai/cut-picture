@@ -672,11 +672,12 @@ export function createCutPictureApp(options = {}) {
 
   populateLocales();
   applySettings();
-  setLiveMessage(elements.fileStatus, 'upload.empty');
-  setLiveMessage(
-    elements.settingsStatus,
-    storageAvailable ? 'settings.saved' : 'settings.error',
-  );
+  // Register these without writing them: a translated page already shows its own
+  // text, which would switch to English until the dictionary loads.
+  liveMessages.set(elements.fileStatus, { key: 'upload.empty' });
+  liveMessages.set(elements.settingsStatus, {
+    key: storageAvailable ? 'settings.saved' : 'settings.error',
+  });
   setLiveMessage(elements.downloadStatus, '');
   elements.appVersion.textContent = options.appVersion ?? buildVersion;
   bindEvents();

@@ -76,8 +76,10 @@ export const defaultMessages = {
   'preview.countOne': '1 piece from a {rows} × {columns} grid.',
   'tile.position': 'Row {row}, column {column}',
   'privacy.note': 'Images are processed locally and never uploaded.',
+  'privacy.policy': 'Privacy policy',
   'support.buyMeACoffee': 'Buy me a coffee',
   'navigation.skip': 'Skip to the image cutter',
+  'navigation.tutorial': 'Tutorial',
   'version.label': 'Version',
 };
 

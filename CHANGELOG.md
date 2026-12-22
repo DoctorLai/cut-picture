@@ -7,6 +7,10 @@ date-based version because it is deployed directly as a static site.
 
 ### Added
 
+- A [tutorial](https://doctorlai.github.io/cut-picture/docs/), linked from the
+  footer, and a `sitemap.xml` that lists every page.
+- A privacy policy link in the footer, and instructions for opting out of
+  personalized ads.
 - Static HTML for all 25 languages, with localized titles, descriptions,
   keywords, canonical URLs, and alternate language links.
 - Shareable `lang`, `width`, and `height` URL settings that stay synchronized
@@ -30,6 +34,7 @@ date-based version because it is deployed directly as a static site.
 ### Fixed
 
 - Fixed tile labels that stayed in the previous language after a switch.
+- Stopped status messages on translated pages from briefly showing in English.
 - Reported unavailable browser storage immediately instead of claiming
   settings were saved.
 - Avoided duplicate delayed saves and grid renders after row or column changes.

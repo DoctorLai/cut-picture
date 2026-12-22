@@ -2,12 +2,17 @@
 
 [![CI](https://github.com/doctorlai/cut-picture/actions/workflows/ci.yml/badge.svg)](https://github.com/doctorlai/cut-picture/actions/workflows/ci.yml)
 [![Deploy](https://github.com/doctorlai/cut-picture/actions/workflows/deploy.yaml/badge.svg)](https://github.com/doctorlai/cut-picture/actions/workflows/deploy.yaml)
-[![Last commit](https://img.shields.io/github/last-commit/doctorlai/cut-picture)](https://github.com/doctorlai/cut-picture/commits/main)
-[![Commit activity](https://img.shields.io/github/commit-activity/m/doctorlai/cut-picture)](https://github.com/doctorlai/cut-picture/graphs/commit-activity)
 [![License](https://img.shields.io/github/license/doctorlai/cut-picture)](LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Code style: Prettier](https://img.shields.io/badge/code_style-Prettier-f7b93e.svg?logo=prettier)](https://prettier.io/)
 [![Node.js 22.22.2+](https://img.shields.io/badge/Node.js-22.22.2%2B-339933?logo=nodedotjs&logoColor=white)](.nvmrc)
+[![Privacy: local processing](https://img.shields.io/badge/privacy-local_processing-096b55)](PRIVACY.md)
+
+<details>
+<summary>Repository activity and languages</summary>
+
+[![Last commit](https://img.shields.io/github/last-commit/doctorlai/cut-picture)](https://github.com/doctorlai/cut-picture/commits/main)
+[![Commit activity](https://img.shields.io/github/commit-activity/m/doctorlai/cut-picture)](https://github.com/doctorlai/cut-picture/graphs/commit-activity)
 [![JavaScript](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdoctorlai%2Fcut-picture%2Fbadges%2F.github%2Fbadges%2Fjavascript.json)](https://github.com/doctorlai/cut-picture/actions/workflows/language-badge.yml)
 [![Top language](https://img.shields.io/github/languages/top/doctorlai/cut-picture)](https://github.com/doctorlai/cut-picture)
 [![Repository size](https://img.shields.io/github/repo-size/doctorlai/cut-picture)](https://github.com/doctorlai/cut-picture)
@@ -16,13 +21,14 @@
 [![Forks](https://img.shields.io/github/forks/doctorlai/cut-picture)](https://github.com/doctorlai/cut-picture/forks)
 [![Open issues](https://img.shields.io/github/issues/doctorlai/cut-picture)](https://github.com/doctorlai/cut-picture/issues)
 [![Open pull requests](https://img.shields.io/github/issues-pr/doctorlai/cut-picture)](https://github.com/doctorlai/cut-picture/pulls)
-[![Privacy: local processing](https://img.shields.io/badge/privacy-local_processing-096b55)](PRIVACY.md)
+
+</details>
 
 Cut Picture splits an image into a precise row-by-column grid in the browser.
 Preview each tile, download individual PNG files, or package the complete grid
 into one ZIP. Images are processed locally and are never uploaded by the app.
 
-**Live app:** <https://doctorlai.github.io/cut-picture/> | [Ask DeepWiki](https://deepwiki.com/doctorlai/cut-picture)
+**Live app:** <https://doctorlai.github.io/cut-picture/> | [Tutorial](https://doctorlai.github.io/cut-picture/docs/) | [Ask DeepWiki](https://deepwiki.com/doctorlai/cut-picture)
 
 ## Features
 
@@ -81,6 +87,9 @@ canonical URL without settings, and links to the other languages. GitHub Pages
 serves the same file regardless of the query string. Open the language-specific
 URL to see its translation in **View Source**.
 
+The build also publishes the tutorial from [`docs/index.html`](docs/index.html)
+and writes `sitemap.xml`, which lists every page.
+
 Translations live in [`public/lang`](public/lang). Every locale is checked
 against the English message keys and interpolation placeholders during tests.
 
@@ -115,7 +124,7 @@ The development server prints its local URL. Production output is written to
 
 ## Analytics and Ads
 
-The page loads the shared Google Analytics tag from
+The app and tutorial load the shared Google Analytics tag from
 `https://doctorlai.github.io/ga.js`, which starts Google Tag Manager only on
 HTTPS pages, so local development is not tracked. Production builds also
 include the Google AdSense tag. Its defaults are at the top of
@@ -126,7 +135,8 @@ ADSENSE_ENABLED=false npm run build
 ADSENSE_CLIENT=ca-pub-1234567890123456 npm run build
 ```
 
-See [PRIVACY.md](PRIVACY.md) for the data these services may receive.
+See [PRIVACY.md](PRIVACY.md) for the data these services may receive and how to
+opt out of personalized ads.
 
 ## Automation
 

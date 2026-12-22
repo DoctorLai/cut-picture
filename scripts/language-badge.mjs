@@ -7,6 +7,7 @@ const ignoredDirectories = new Set([
   'artifacts',
   'coverage',
   'dist',
+  'docs',
   'node_modules',
   'public',
 ]);

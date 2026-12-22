@@ -42,7 +42,9 @@
   "preview.countOne": "{rows} × {columns} ਗ੍ਰਿਡ ਦਾ 1 ਹਿੱਸਾ।",
   "tile.position": "ਕਤਾਰ {row}, ਕਾਲਮ {column}",
   "privacy.note": "ਤਸਵੀਰਾਂ ਲੋਕਲ ਤੌਰ ਤੇ ਪ੍ਰੋਸੈੱਸ ਹੁੰਦੀਆਂ ਹਨ ਅਤੇ ਕਦੇ ਅੱਪਲੋਡ ਨਹੀਂ ਹੁੰਦੀਆਂ।",
+  "privacy.policy": "ਪਰਦੇਦਾਰੀ ਨੀਤੀ",
   "support.buyMeACoffee": "ਮੈਨੂੰ ਕੌਫੀ ਪਿਲਾਓ",
   "navigation.skip": "ਤਸਵੀਰ ਕੱਟਣ ਵਾਲੇ ਟੂਲ ਤੇ ਜਾਓ",
+  "navigation.tutorial": "ਟਿਊਟੋਰੀਅਲ",
   "version.label": "ਵਰਜਨ"
 }

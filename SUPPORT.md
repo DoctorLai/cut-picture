@@ -2,9 +2,10 @@
 
 ## Getting Help
 
-Check the [README](README.md) for usage and development commands. For a
-reproducible defect, open a GitHub issue with the bug report template. For a new
-workflow or feature, use the feature request template.
+Check the [tutorial](https://doctorlai.github.io/cut-picture/docs/) for usage
+and the [README](README.md) for development commands. For a reproducible defect,
+open a GitHub issue with the bug report template. For a new workflow or feature,
+use the feature request template.
 
 Please include:
 

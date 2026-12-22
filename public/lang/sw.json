@@ -42,7 +42,9 @@
   "preview.countOne": "Kipande 1 kutoka gridi ya {rows} × {columns}.",
   "tile.position": "Safu mlalo {row}, safu wima {column}",
   "privacy.note": "Picha huchakatwa kwenye kifaa na hazipakiliwi kamwe.",
+  "privacy.policy": "Sera ya faragha",
   "support.buyMeACoffee": "Ninunulie kahawa",
   "navigation.skip": "Nenda kwenye kikataji cha picha",
+  "navigation.tutorial": "Mafunzo",
   "version.label": "Toleo"
 }

@@ -42,7 +42,9 @@
   "preview.countOne": "1 часть из сетки {rows} × {columns}.",
   "tile.position": "Строка {row}, столбец {column}",
   "privacy.note": "Изображения обрабатываются локально и никогда не загружаются на сервер.",
+  "privacy.policy": "Политика конфиденциальности",
   "support.buyMeACoffee": "Угостить меня кофе",
   "navigation.skip": "Перейти к инструменту нарезки",
+  "navigation.tutorial": "Руководство",
   "version.label": "Версия"
 }

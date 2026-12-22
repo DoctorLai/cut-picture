@@ -42,7 +42,9 @@
   "preview.countOne": "1 deel uit een raster van {rows} × {columns}.",
   "tile.position": "Rij {row}, kolom {column}",
   "privacy.note": "Afbeeldingen worden lokaal verwerkt en nooit geüpload.",
+  "privacy.policy": "Privacybeleid",
   "support.buyMeACoffee": "Trakteer me op koffie",
   "navigation.skip": "Naar de afbeeldingsknipper gaan",
+  "navigation.tutorial": "Handleiding",
   "version.label": "Versie"
 }

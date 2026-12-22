@@ -42,7 +42,9 @@
   "preview.countOne": "1 bagian dari kisi {rows} × {columns}.",
   "tile.position": "Baris {row}, kolom {column}",
   "privacy.note": "Gambar diproses secara lokal dan tidak pernah diunggah.",
+  "privacy.policy": "Kebijakan privasi",
   "support.buyMeACoffee": "Traktir saya kopi",
   "navigation.skip": "Buka pemotong gambar",
+  "navigation.tutorial": "Tutorial",
   "version.label": "Versi"
 }

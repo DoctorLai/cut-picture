@@ -42,7 +42,9 @@
   "preview.countOne": "{rows} × {columns} 网格，共 1 个分块。",
   "tile.position": "第 {row} 行，第 {column} 列",
   "privacy.note": "图片仅在本地处理，绝不会上传。",
+  "privacy.policy": "隐私政策",
   "support.buyMeACoffee": "请我喝杯咖啡",
   "navigation.skip": "跳转到图片切割工具",
+  "navigation.tutorial": "使用教程",
   "version.label": "版本"
 }

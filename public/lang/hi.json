@@ -42,7 +42,9 @@
   "preview.countOne": "{rows} × {columns} ग्रिड से 1 भाग।",
   "tile.position": "पंक्ति {row}, स्तंभ {column}",
   "privacy.note": "चित्र स्थानीय रूप से संसाधित होते हैं और कभी अपलोड नहीं किए जाते।",
+  "privacy.policy": "गोपनीयता नीति",
   "support.buyMeACoffee": "मुझे कॉफ़ी पिलाएँ",
   "navigation.skip": "चित्र काटने के टूल पर जाएँ",
+  "navigation.tutorial": "ट्यूटोरियल",
   "version.label": "संस्करण"
 }

@@ -42,7 +42,9 @@
   "preview.countOne": "۱ قطعه از شبکه {rows} × {columns}.",
   "tile.position": "ردیف {row}، ستون {column}",
   "privacy.note": "تصاویر به‌صورت محلی پردازش می‌شوند و هرگز بارگذاری نمی‌شوند.",
+  "privacy.policy": "سیاست حفظ حریم خصوصی",
   "support.buyMeACoffee": "برایم قهوه بخر",
   "navigation.skip": "رفتن به ابزار برش تصویر",
+  "navigation.tutorial": "راهنمای استفاده",
   "version.label": "نسخه"
 }

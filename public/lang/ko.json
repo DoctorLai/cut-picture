@@ -42,7 +42,9 @@
   "preview.countOne": "{rows} × {columns} 그리드의 조각 1개.",
   "tile.position": "{row}행, {column}열",
   "privacy.note": "이미지는 로컬에서 처리되며 업로드되지 않습니다.",
+  "privacy.policy": "개인정보처리방침",
   "support.buyMeACoffee": "커피 한 잔 사주기",
   "navigation.skip": "이미지 자르기 도구로 이동",
+  "navigation.tutorial": "사용 방법",
   "version.label": "버전"
 }

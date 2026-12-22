@@ -42,7 +42,9 @@
   "preview.countOne": "1 Teil aus einem Raster mit {rows} × {columns}.",
   "tile.position": "Zeile {row}, Spalte {column}",
   "privacy.note": "Bilder werden lokal verarbeitet und nie hochgeladen.",
+  "privacy.policy": "Datenschutzerklärung",
   "support.buyMeACoffee": "Spendiere mir einen Kaffee",
   "navigation.skip": "Zum Bildschneider springen",
+  "navigation.tutorial": "Anleitung",
   "version.label": "Version"
 }

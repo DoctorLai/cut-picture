@@ -8,12 +8,13 @@ import { describe, expect, it } from 'vitest';
 import { supportedLocales } from '../src/i18n.js';
 import { adsensePlugin } from '../vite.config.js';
 
-it('builds localized HTML with self-canonicals and reciprocal language links', async () => {
-  const { output } = await build({
-    logLevel: 'silent',
-    build: { write: false },
-  });
-  const base = 'https://doctorlai.github.io/cut-picture/';
+const base = 'https://doctorlai.github.io/cut-picture/';
+const { output } = await build({
+  logLevel: 'silent',
+  build: { write: false },
+});
+
+it('builds localized HTML with self-canonicals and reciprocal language links', () => {
   const urls = new Map([['x-default', base]]);
   for (const { code } of supportedLocales) {
     urls.set(code, code === 'en' ? base : `${base}${code}.html`);
@@ -38,6 +39,12 @@ it('builds localized HTML with self-canonicals and reciprocal language links', a
       messages['app.intro'],
     );
     expect(document.title).toBe(messages['meta.title']);
+    expect(document.querySelector('a[href="./docs/"]').textContent).toBe(
+      messages['navigation.tutorial'],
+    );
+    expect(document.querySelector('a[href$="/PRIVACY.md"]').textContent).toBe(
+      messages['privacy.policy'],
+    );
     for (const key of ['description', 'keywords']) {
       expect(document.querySelector(`meta[name="${key}"]`).content).toBe(
         messages[`meta.${key}`],
@@ -53,6 +60,21 @@ it('builds localized HTML with self-canonicals and reciprocal language links', a
     ).toEqual(urls);
     dom.window.close();
   }
+});
+
+it('lists the tutorial and every language page in the sitemap', () => {
+  const { source } = output.find(({ fileName }) => fileName === 'sitemap.xml');
+  const locations = Array.from(
+    source.matchAll(/<loc>(.+?)<\/loc>/g),
+    ([, url]) => url,
+  );
+  const translations = supportedLocales
+    .filter(({ code }) => code !== 'en')
+    .map(({ code }) => `${base}${code}.html`);
+
+  expect(locations.sort()).toEqual(
+    [base, `${base}docs/`, ...translations].sort(),
+  );
 });
 
 describe('AdSense build plugin', () => {
